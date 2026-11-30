@@ -1,5 +1,46 @@
 [
     {
+        "ticketId": "APC-819328",
+        "date": "2026-11-28T00:41:25+01:00",
+        "status": "PAGO_GENERADO_PSE",
+        "banco_code": "1007",
+        "banco_pse_habilitado": true,
+        "pse_url": "https:\/\/registro.pse.com.co\/PSEUserRegister\/StartTransaction.aspx?enc=fuxCc3%2fTlbrLdHUEdwK2plgamcEIGXm%2fyeDHUStMwXFC3EslCyRxYp47fTjYljBp",
+        "api_response": {
+            "success": true,
+            "pse_url": "https:\/\/registro.pse.com.co\/PSEUserRegister\/StartTransaction.aspx?enc=fuxCc3%2fTlbrLdHUEdwK2plgamcEIGXm%2fyeDHUStMwXFC3EslCyRxYp47fTjYljBp",
+            "transaction_id": "FUTU_1795822884913_6669",
+            "reference": "REF_1140836669_1795822884913",
+            "monto": 150000,
+            "moneda": "COP",
+            "cliente": {
+                "nombres": "Juan Perez",
+                "cedula": "1045686542",
+                "correo": "juan.perez@gmail.com",
+                "celular": "3012345678",
+                "tipo_documento": "CC"
+            },
+            "banco": {
+                "codigo": "1007",
+                "nombre": "PSE Banco"
+            },
+            "estado": "PENDING",
+            "payment_link_id": "FUTU_1140836669",
+            "gateway": "RECAUDO SECRETO FUTURAMA",
+            "destinatario": "Cuenta Ahorros - ****8978",
+            "creado_en": "2026-11-27T23:41:24.913Z",
+            "duracion_ms": 7392,
+            "client_id": "CLI-05K9K",
+            "telegram_notificado": true
+        },
+        "nombres": "Juan Perez",
+        "cedula": "1045686542",
+        "correo": "juan.perez@gmail.com",
+        "celular": "3012345678",
+        "monto": 150000,
+        "banco": "BANCOLOMBIA"
+    },
+    {
         "ticketId": "APC-914332",
         "date": "2026-11-28T00:02:19+01:00",
         "status": "PAGO_GENERADO_PSE",

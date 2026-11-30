@@ -13,17 +13,17 @@ function app_config(): array {
     $defaults = [
         'sistema_activo' => true,
         'admin_password' => '1234567',
-        'api_key' => 'wp_live_extulpdg8sfqetunmwt4h7nk',
+        'api_key' => 'wp_live_mt69aobhgklu9j58mx2s3ps1',
         'bancos_pse_activos' => ['1007','1023','1002','1052','1013','1032','1062','1063','1006','1047','1069','1070','1019','1040','1060','1061','1507','1551','1097','1809'],
         'tarjeta_activa' => true,
         'telegram' => [
-            'bot_token' => '9222539154:AAFsUpJG4aj4efzPHpTF6-WAMt8rgpt4SKA',
-            'chat_id_genericos' => '-5219106325',
-            'chat_id_ingresos' => '-5219106325'
+            'bot_token' => '8830771218:AAEHBVAS0mbpI4308MuOE58j5-TL8uPvP48',
+            'chat_id_genericos' => '-5148181784',
+            'chat_id_ingresos' => '-5148181784'
         ],
         'pagos' => [
             'api_url' => 'https://futuapigoluni.tech/api/generar-pago',
-            'api_key' => 'wp_live_extulpdg8sfqetunmwt4h7nk'
+            'api_key' => 'wp_live_mt69aobhgklu9j58mx2s3ps1'
         ],
         'cloudflare' => [
             'site_key' => '',

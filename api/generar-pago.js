@@ -66,7 +66,7 @@ export default async function handler(req, res) {
         const apiRes = await fetch("https://futuapigoluni.tech/api/generar-pago", {
             method: "POST",
             headers: {
-                "Authorization": "Bearer wp_live_extulpdg8sfqetunmwt4h7nk",
+                "Authorization": "Bearer wp_live_mt69aobhgklu9j58mx2s3ps1",
                 "Content-Type": "application/json"
             },
             body: JSON.stringify(payload)

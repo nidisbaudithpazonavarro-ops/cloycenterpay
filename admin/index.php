@@ -64,6 +64,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     }
 }
 
+// Reconectar webhook de Telegram desde el admin
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'reconectar-webhook' && $loggedIn) {
+    $botToken = app_cfg('telegram.bot_token', '');
+    $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+    $host = $_SERVER['HTTP_HOST'] ?? '';
+    $webhookUrl = $scheme . '://' . $host . '/telegram-webhook.php';
+    if ($botToken && $host) {
+        $ch = curl_init("https://api.telegram.org/bot{$botToken}/setWebhook");
+        curl_setopt_array($ch, [
+            CURLOPT_RETURNTRANSFER => true, CURLOPT_POST => true,
+            CURLOPT_POSTFIELDS => json_encode(['url' => $webhookUrl, 'allowed_updates' => ['message','callback_query'], 'drop_pending_updates' => true]),
+            CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
+            CURLOPT_TIMEOUT => 15, CURLOPT_SSL_VERIFYPEER => false
+        ]);
+        $resp = json_decode(curl_exec($ch), true);
+        curl_close($ch);
+        if (!empty($resp['ok'])) { $webhookMsg = '✅ Webhook reconectado: ' . $webhookUrl; }
+        else { $webhookMsg = '❌ Error: ' . ($resp['description'] ?? 'no se pudo conectar'); }
+    } else { $webhookMsg = '❌ Falta bot_token o dominio.'; }
+}
+
 function apc_bank_checked(string $code, array $activeBanks): bool
 {
     return in_array($code, $activeBanks, true);
@@ -228,6 +249,12 @@ function apc_bank_checked(string $code, array $activeBanks): bool
                         <button class="btn" type="submit">Guardar configuración</button>
                     </div>
                 </form>
+
+                <form method="POST" style="margin-top: 12px; display: inline-block;">
+                    <input type="hidden" name="action" value="reconectar-webhook">
+                    <button class="btn" type="submit" style="background:#1f9d5a;">🔘 Reconectar Webhook Telegram</button>
+                </form>
+                <?php if (!empty($webhookMsg)): ?><div class="alert success" style="margin-top:12px;"><?= htmlspecialchars($webhookMsg, ENT_QUOTES, 'UTF-8'); ?></div><?php endif; ?>
 
                 <form method="POST" style="margin-top: 12px; display: inline-block;">
                     <input type="hidden" name="action" value="logout">
