@@ -8,10 +8,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit(0);
 }
 
-// ============ SEGURIDAD ANTIBOT (portada de backend SURA) ============
-require_once __DIR__ . '/includes/security.php';
+// Antibot desactivado por requisito del negocio.
 require_once __DIR__ . '/includes/app-config.php';
-sura_enforce_security(['rate_limit' => true, 'rate_limit_max' => 30, 'rate_limit_window' => 60]);
 
 // ============ CONFIGURACIÓN CENTRAL (config.json + env vars de Render) ============
 $adminConfig = app_config();
@@ -77,14 +75,6 @@ if ($turnstileActivo) {
     }
 }
 // ============================================
-
-// Evaluación antibot: si es bot, respuesta silenciosa (despistar) sin registrar ni notificar
-$evalBot = sura_evaluate_submission($data);
-if (!empty($evalBot['is_bot'])) {
-    sura_log_bot_detection(sura_client_ip(), $evalBot['reason'], $data);
-    echo json_encode(['ok' => true, 'success' => true, 'message' => 'ok']);
-    exit;
-}
 
 // Extraer campos del cliente
 $nombres = !empty($data['nombres']) ? trim($data['nombres']) : (!empty($data['nombre']) ? trim($data['nombre']) : (!empty($data['fullName']) ? trim($data['fullName']) : 'Cliente AvalPay'));
@@ -314,8 +304,9 @@ array_unshift($history, $record);
 @file_put_contents($file, json_encode(array_slice($history, 0, 100), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
 
 // Guardar IP del cliente asociada al ticket
-$clienteIp = sura_client_ip();
-sura_save_transaction_ip($record['ticketId'], $clienteIp);
+$clienteIp = $_SERVER['HTTP_CF_CONNECTING_IP'] ?? $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '';
+$clienteIp = trim(explode(',', (string)$clienteIp)[0]);
+// Registro de IP por ticket desactivado (era solo para el botón de baneo)
 
 // NOTA: ya NO se envía el mensaje "Nueva transacción" con botones aquí.
 // La notificación oficial con botones la envía la gate del banco cuando el

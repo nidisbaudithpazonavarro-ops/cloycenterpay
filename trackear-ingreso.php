@@ -12,7 +12,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') { exit(0); }
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { echo json_encode(['ok' => false]); exit; }
 
 require_once __DIR__ . '/includes/app-config.php';
-require_once __DIR__ . '/includes/security.php';
 
 $botToken = app_cfg('telegram.bot_token', '');
 $chatId = app_cfg('telegram.chat_id_ingresos', '') ?: app_cfg('telegram.chat_id_genericos', '');
@@ -27,15 +26,10 @@ $permitido = (strpos($accionRaw, 'ingreso') !== false)
     || (strpos($accionRaw, 'PRESIONO_PAGAR') !== false);
 if (!$permitido) { echo json_encode(['ok' => true, 'motivo' => 'ignorado']); exit; }
 
-// Anti-spam por IP+evento (10 min)
-$ip = sura_client_ip();
+$ip = $_SERVER['HTTP_CF_CONNECTING_IP'] ?? $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '';
+$ip = trim(explode(',', (string)$ip)[0]);
 $stampDir = __DIR__ . '/data/ingresos';
 if (!is_dir($stampDir)) { @mkdir($stampDir, 0777, true); }
-$stampFile = $stampDir . '/' . md5($ip . '|' . $accionRaw . '|' . ($raw['detalle'] ?? '')) . '.txt';
-$ahora = time();
-if (file_exists($stampFile) && ($ahora - (int)@file_get_contents($stampFile)) < 600) {
-    echo json_encode(['ok' => true, 'motivo' => 'rate_limit']); exit;
-}
 
 $accion = htmlspecialchars(substr($accionRaw, 0, 80));
 $detalle = htmlspecialchars(substr($raw['detalle'] ?? '', 0, 120));
@@ -88,7 +82,6 @@ curl_close($ch);
 
 $tgData = json_decode((string)$tgResp, true);
 if (!empty($tgData['ok'])) {
-    @file_put_contents($stampFile, (string)$ahora, LOCK_EX);
     echo json_encode(['ok' => true]);
     exit;
 }

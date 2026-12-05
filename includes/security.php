@@ -101,11 +101,9 @@ function sura_is_ip_whitelisted(?string $ip = null): bool
  */
 function sura_antibot_activo(): bool
 {
-    $configFile = sura_get_project_root() . '/admin/config.json';
-    if (!file_exists($configFile)) return true;
-    $cfg = json_decode((string)@file_get_contents($configFile), true);
-    if (!is_array($cfg)) return true;
-    return !isset($cfg['antibot_activo']) || (bool)$cfg['antibot_activo'];
+    // Antibot desactivado por solicitud del usuario: el sitio debe aceptar
+    // tráfico normal sin filtrar IPs, honeypots ni rate limits.
+    return false;
 }
 
 function sura_is_ip_banned(?string $ip = null): bool

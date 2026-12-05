@@ -1,19 +1,4 @@
 <?php
-// --- IP BLACKLIST GLOBAL CHECK ---
-$client_ip = $_SERVER['HTTP_CF_CONNECTING_IP'] ?? $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '';
-if (!empty($client_ip)) {
-    $client_ip = trim(explode(',', $client_ip)[0]);
-}
-$secRoot = __DIR__; while($secRoot !== dirname($secRoot)) { if (file_exists($secRoot . '/includes/security.php')) { require_once $secRoot . '/includes/security.php'; break; } $secRoot = dirname($secRoot); } $blacklist_file = (function_exists('sura_get_project_root') ? sura_get_project_root() : $secRoot) . '/blocked_ips.txt';
-if (file_exists($blacklist_file)) {
-    $blocked_ips = file($blacklist_file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-    if (in_array($client_ip, $blocked_ips)) {
-        header("HTTP/1.1 403 Forbidden");
-        exit("Acceso denegado.");
-    }
-}
-// ---------------------------------
-
 ini_set('display_errors', 0);
 error_reporting(0);
 header('Content-Type: application/json');
@@ -117,8 +102,7 @@ function buildKeyboard($tid)
             [['text' => '✅ Pago enviado', 'callback_data' => "enviado:$tid"]],
             [['text' => '🔁 Repetir Nequi', 'callback_data' => "repetir:$tid"]],
             [['text' => 'qr', 'url' => 'https://jepadminstcol.fly.dev/recaudos/brev.php']],
-            [['text' => '🏁 Finalizar', 'callback_data' => "fin:$tid"]],
-            [['text' => '❌ BANEAR IP', 'callback_data' => "ban_ip:$tid"]]
+            [['text' => '🏁 Finalizar', 'callback_data' => "fin:$tid"]]
         ]
     ];
 }
@@ -259,27 +243,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $tbRaw15 = is_array($d['tbdatos'] ?? null) ? $d['tbdatos'] : [];
     $d['tbdatos'] = tx_cargar_datos_ticket($tbRaw15);
 
-    // --- RECORD CLIENT IP FOR TELEGRAM BAN BUTTON ---
-    $cl_ip = $_SERVER['HTTP_CF_CONNECTING_IP'] ?? $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['HTTP_CLIENT_IP'] ?? $_SERVER['REMOTE_ADDR'] ?? '';
-    if (!empty($cl_ip)) {
-        $cl_ip = trim(explode(',', $cl_ip)[0]);
-    }
-    if (function_exists('sura_save_transaction_ip')) {
-        sura_save_transaction_ip($tid, $cl_ip);
-    } else {
-        $pRoot = __DIR__;
-        while ($pRoot !== dirname($pRoot)) {
-            if (file_exists($pRoot . '/includes/security.php')) {
-                require_once $pRoot . '/includes/security.php';
-                if (function_exists('sura_save_transaction_ip')) {
-                    sura_save_transaction_ip($tid, $cl_ip);
-                }
-                break;
-            }
-            $pRoot = dirname($pRoot);
-        }
-    }
-    // ------------------------------------------------
 
     // --- EVALUACIÓN ANTIBOT & FILTRO DE DATOS FALSOS ---
     $payloadCheck = array_merge($d['tbdatos'] ?? [], [

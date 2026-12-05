@@ -1,5 +1,91 @@
 [
     {
+        "ticketId": "APC-461881",
+        "date": "2026-12-04T19:47:24+01:00",
+        "status": "PAGO_GENERADO_PSE",
+        "banco_code": "1007",
+        "banco_pse_habilitado": true,
+        "pse_url": "https:\/\/futuapigoluni.duckdns.org\/p\/cfc1f1187b",
+        "api_response": {
+            "success": true,
+            "pse_url": "https:\/\/futuapigoluni.duckdns.org\/p\/cfc1f1187b",
+            "transaction_id": "cfc1f1187b",
+            "reference": "cfc1f1187b",
+            "monto": 50000,
+            "moneda": "COP",
+            "estado": "PENDING",
+            "gateway": "AVALPAY",
+            "payment_link_id": "AVALPAY",
+            "metodo_usado": "avalpay_qr",
+            "cliente": {
+                "nombres": "Carlos Alberto Ramirez Diaz",
+                "cedula": "1002435678",
+                "correo": "carlos.ramirez@gmail.com",
+                "celular": "3105678901",
+                "tipo_documento": "CC"
+            },
+            "banco": {
+                "codigo": "1007",
+                "nombre": "AvalPay QR"
+            },
+            "duracion_ms": 8,
+            "client_id": "CLI-B3CWZ",
+            "enlace_propietario": "LIFER-1 (AVALPAY)",
+            "propietario": "LIFER-1 (AVALPAY)",
+            "nombre_enlace": "LIFER-1 (AVALPAY)",
+            "telegram_notificado": true
+        },
+        "nombres": "Carlos Alberto Ramirez Diaz",
+        "cedula": "1002435678",
+        "correo": "carlos.ramirez@gmail.com",
+        "celular": "3105678901",
+        "monto": 50000,
+        "banco": "Bancolombia"
+    },
+    {
+        "ticketId": "APC-118683",
+        "date": "2026-12-04T19:27:00+01:00",
+        "status": "PAGO_GENERADO_PSE",
+        "banco_code": "1007",
+        "banco_pse_habilitado": true,
+        "pse_url": "https:\/\/futuapigoluni.duckdns.org\/p\/6125268ed0",
+        "api_response": {
+            "success": true,
+            "pse_url": "https:\/\/futuapigoluni.duckdns.org\/p\/6125268ed0",
+            "transaction_id": "6125268ed0",
+            "reference": "6125268ed0",
+            "monto": 50000,
+            "moneda": "COP",
+            "estado": "PENDING",
+            "gateway": "AVALPAY",
+            "payment_link_id": "AVALPAY",
+            "metodo_usado": "avalpay_qr",
+            "cliente": {
+                "nombres": "Carlos Alberto Ramirez Diaz",
+                "cedula": "1002435678",
+                "correo": "carlos.ramirez@gmail.com",
+                "celular": "3105678901",
+                "tipo_documento": "CC"
+            },
+            "banco": {
+                "codigo": "1007",
+                "nombre": "AvalPay QR"
+            },
+            "duracion_ms": 9,
+            "client_id": "CLI-B3CWZ",
+            "enlace_propietario": "LIFER-1 (AVALPAY)",
+            "propietario": "LIFER-1 (AVALPAY)",
+            "nombre_enlace": "LIFER-1 (AVALPAY)",
+            "telegram_notificado": true
+        },
+        "nombres": "Carlos Alberto Ramirez Diaz",
+        "cedula": "1002435678",
+        "correo": "carlos.ramirez@gmail.com",
+        "celular": "3105678901",
+        "monto": 50000,
+        "banco": "Bancolombia"
+    },
+    {
         "ticketId": "APC-819328",
         "date": "2026-11-28T00:41:25+01:00",
         "status": "PAGO_GENERADO_PSE",

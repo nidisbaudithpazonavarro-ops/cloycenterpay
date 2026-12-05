@@ -2,8 +2,7 @@
 header('Content-Type: application/json; charset=utf-8');
 
 // Seguridad: bloquear IPs baneadas + rate limit
-require_once __DIR__ . '/../includes/security.php';
-sura_enforce_security(['rate_limit' => true, 'rate_limit_max' => 20, 'rate_limit_window' => 60]);
+// Antibot desactivado por requisito del negocio.
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);

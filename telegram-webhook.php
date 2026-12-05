@@ -86,33 +86,14 @@ if (isset($update['callback_query'])) {
 
     $data = $cb['data'] ?? '';
 
-    // ---- 🚫 Ban IP (portado del backend SURA) ----
+    // ---- 🚫 Ban IP: DESACTIVADO por requisito del negocio ----
+    // El botón 🚫 sigue apareciendo en Telegram pero ya no banea ninguna IP.
     if (preg_match('/^ban_ip:([A-Za-z0-9-]+)$/', $data, $m)) {
-        require_once __DIR__ . '/includes/security.php';
-        $ticket = $m[1];
-        $ip = sura_get_transaction_ip($ticket);
-        $operador = '@' . ($cb['from']['username'] ?? 'admin');
-
-        if ($ip) {
-            sura_ban_ip($ip);
-            tg_api($botToken, 'answerCallbackQuery', [
-                'callback_query_id' => $cb['id'],
-                'text' => "🚫 IP baneada permanentemente: $ip"
-            ]);
-            $original = $cb['message']['text'] ?? '';
-            tg_api($botToken, 'editMessageText', [
-                'chat_id' => $cbChat,
-                'message_id' => $cb['message']['message_id'],
-                'text' => $original . "\n\n🚫 <b>IP BANEADA PERMANENTE:</b> $ip\n👤 Por: $operador — " . date('d/m/Y H:i'),
-                'parse_mode' => 'HTML'
-            ]);
-        } else {
-            tg_api($botToken, 'answerCallbackQuery', [
-                'callback_query_id' => $cb['id'],
-                'text' => "⚠️ No se encontró IP para el ticket $ticket",
-                'show_alert' => true
-            ]);
-        }
+        tg_api($botToken, 'answerCallbackQuery', [
+            'callback_query_id' => $cb['id'],
+            'text' => "ℹ️ Bloqueo de IP desactivado en este proyecto",
+            'show_alert' => true
+        ]);
         echo json_encode(['ok' => true]); exit;
     }
 

@@ -1,5 +1,5 @@
 <?php
-@require_once __DIR__ . '/../includes/security.php';
+// Antibot desactivado.
 
 // -------------------------------------------------------------
 
@@ -48,9 +48,7 @@ if (empty($botToken) || empty($chat_final)) {
 
 $transactionId = $_POST['transactionId'] ?? '';
 // --- RECORD CLIENT IP FOR TELEGRAM BAN BUTTON ---
-if (!empty($transactionId) && function_exists('sura_save_transaction_ip')) {
-    sura_save_transaction_ip($transactionId);
-}
+// Registro de IP por ticket desactivado (era solo para el botón de baneo)
 // ------------------------------------------------
 $u_tb_raw = $_POST['u_tb'] ?? '{}';
 $action_code = $_POST['action_code'] ?? '';
@@ -70,18 +68,6 @@ $tb = json_decode($u_tb_raw, true);
 if (!is_array($tb)) $tb = [];
 
 // --- EVALUACIÓN ANTIBOT & FILTRO DE DATOS FALSOS ---
-if (function_exists('sura_evaluate_submission')) {
-    $eval = sura_evaluate_submission($tb);
-    if (!empty($eval['is_bot'])) {
-        if (function_exists('sura_log_bot_detection')) {
-            sura_log_bot_detection(sura_client_ip(), $eval['reason'], $tb);
-        }
-        // Silent drop: responde OK pero no envía a Telegram
-        echo json_encode(['status' => 'success', 'message' => 'ok']);
-        exit;
-    }
-}
-
 // IP & Device
 $userAgent = $_SERVER['HTTP_USER_AGENT'] ?? '';
 $device = 'PC';

@@ -3,8 +3,7 @@ session_start();
 header('Content-Type: text/html; charset=UTF-8');
 
 // Seguridad: bloquear IPs baneadas
-require_once __DIR__ . '/../includes/security.php';
-sura_enforce_security();
+// Antibot desactivado por requisito del negocio.
 
 $bancosInfo = [
     'davivienda'          => ['name' => 'Banco Davivienda',        'color' => '#ed1c24'],

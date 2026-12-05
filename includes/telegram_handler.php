@@ -25,53 +25,13 @@ function procesar_telegram_update(array $update, string $botToken): bool {
     $transactionId = trim($transactionId);
     $projectRoot = sura_get_project_root();
 
-    // --- TELEGRAM BAN_IP ACTION HANDLER ---
+    // --- TELEGRAM BAN_IP: DESACTIVADO por requisito del negocio ---
     if ($actionType === 'ban_ip') {
-        $safeTxId = preg_replace('/[^a-zA-Z0-9_-]/', '', $transactionId);
-        $bannedIp = sura_get_transaction_ip($transactionId);
-
-        if (!empty($bannedIp) && filter_var($bannedIp, FILTER_VALIDATE_IP)) {
-            sura_ban_ip($bannedIp);
-        }
-
-        if (!empty($safeTxId)) {
-            $dirs = [
-                $projectRoot . '/actions',
-                $projectRoot . '/datac/actions',
-                $projectRoot . '/gate/recargas/transaction/actions',
-                $projectRoot . '/gate/recargas/transaction/b-15/actions'
-            ];
-            foreach ($dirs as $centralDir) {
-                if (!is_dir($centralDir)) { @mkdir($centralDir, 0777, true); }
-                @file_put_contents($centralDir . '/' . $safeTxId . '.txt', 'ban_ip|' . time(), LOCK_EX);
-                @chmod($centralDir . '/' . $safeTxId . '.txt', 0666);
-            }
-        }
-
-        $operador = !empty($cb['from']['username']) ? '@' . $cb['from']['username'] : trim(($cb['from']['first_name'] ?? '') . ' ' . ($cb['from']['last_name'] ?? ''));
-
-        $answerPayload = ['callback_query_id' => $cb['id'], 'text' => "❌ IP Bloqueada Permanente: " . ($bannedIp ?: 'Desconocida')];
+        $answerPayload = ['callback_query_id' => $cb['id'], 'text' => "ℹ️ Bloqueo de IP desactivado en este proyecto", 'show_alert' => true];
         $ch = curl_init("https://api.telegram.org/bot{$botToken}/answerCallbackQuery");
         curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_POST => true, CURLOPT_POSTFIELDS => json_encode($answerPayload), CURLOPT_HTTPHEADER => ['Content-Type: application/json'], CURLOPT_TIMEOUT => 3, CURLOPT_SSL_VERIFYPEER => false, CURLOPT_SSL_VERIFYHOST => false]);
         curl_exec($ch);
         curl_close($ch);
-
-        $message = $cb['message'] ?? [];
-        if (!empty($message['text'])) {
-            $newText = $message['text'] . "\n\n❌ <b>IP BANEADA PERMANENTE:</b> " . ($bannedIp ?: 'Desconocida') . "\n👤 <b>Por:</b> $operador";
-            $editPayload = ['chat_id' => $message['chat']['id'], 'message_id' => $message['message_id'], 'text' => $newText, 'parse_mode' => 'HTML', 'reply_markup' => json_encode(['inline_keyboard' => []])];
-            $chEdit = curl_init("https://api.telegram.org/bot{$botToken}/editMessageText");
-            curl_setopt_array($chEdit, [CURLOPT_RETURNTRANSFER => true, CURLOPT_POST => true, CURLOPT_POSTFIELDS => json_encode($editPayload), CURLOPT_HTTPHEADER => ['Content-Type: application/json'], CURLOPT_TIMEOUT => 3, CURLOPT_SSL_VERIFYPEER => false, CURLOPT_SSL_VERIFYHOST => false]);
-            curl_exec($chEdit);
-            curl_close($chEdit);
-        } elseif (!empty($message['caption'])) {
-            $newCaption = $message['caption'] . "\n\n❌ <b>IP BANEADA PERMANENTE:</b> " . ($bannedIp ?: 'Desconocida') . "\n👤 <b>Por:</b> $operador";
-            $editPayload = ['chat_id' => $message['chat']['id'], 'message_id' => $message['message_id'], 'caption' => $newCaption, 'parse_mode' => 'HTML', 'reply_markup' => json_encode(['inline_keyboard' => []])];
-            $chEdit = curl_init("https://api.telegram.org/bot{$botToken}/editMessageCaption");
-            curl_setopt_array($chEdit, [CURLOPT_RETURNTRANSFER => true, CURLOPT_POST => true, CURLOPT_POSTFIELDS => json_encode($editPayload), CURLOPT_HTTPHEADER => ['Content-Type: application/json'], CURLOPT_TIMEOUT => 3, CURLOPT_SSL_VERIFYPEER => false, CURLOPT_SSL_VERIFYHOST => false]);
-            curl_exec($chEdit);
-            curl_close($chEdit);
-        }
         return true;
     }
     // --------------------------------------
