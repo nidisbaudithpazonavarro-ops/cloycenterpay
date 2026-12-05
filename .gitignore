@@ -14,3 +14,4 @@ debug_*.txt
 convenios_full.json
 **/uploads/*
 *.log
+actions/ips/
